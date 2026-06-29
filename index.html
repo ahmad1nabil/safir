@@ -1,0 +1,2218 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة سفير - العمل التطوعي الأكاديمي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1B8F6D;
+            --primary-light: #2db896;
+            --primary-dark: #0f5f4a;
+            --secondary: #D4AF37;
+            --secondary-light: #E5C158;
+            --dark: #1e2a3a;
+            --light: #f5f7fa;
+            --lighter: #fafbfc;
+            --text: #4a5568;
+            --text-light: #718096;
+            --border: #e2e8f0;
+            --success: #48bb78;
+            --warning: #ed8936;
+            --info: #4299e1;
+            --white: #ffffff;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Readex Pro', sans-serif;
+            background: var(--lighter);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== PAGE VISIBILITY ===== */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* ===== HEADER & NAVIGATION ===== */
+        header {
+            background: var(--white);
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            cursor: pointer;
+            animation: slideInLeft 0.6s ease-out;
+        }
+
+        .logo img {
+            height: 50px;
+            width: auto;
+        }
+
+        nav {
+            display: flex;
+            gap: 35px;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 600;
+            font-size: 15px;
+            position: relative;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            right: 0;
+            width: 0;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after,
+        nav a.active::after {
+            width: 100%;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 11px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+            z-index: 0;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(26, 143, 109, 0.25);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(26, 143, 109, 0.35);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            background: linear-gradient(135deg, #1B8F6D 0%, #0f5f4a 100%);
+            color: white;
+            padding: 120px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -5%;
+            width: 400px;
+            height: 400px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(30px); }
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            line-height: 1.3;
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        .hero-text p {
+            font-size: 16px;
+            margin-bottom: 16px;
+            opacity: 0.95;
+            line-height: 1.7;
+            animation: slideInLeft 0.8s ease-out 0.2s both;
+        }
+
+        .hero-subtitle {
+            font-size: 15px;
+            margin-bottom: 32px;
+            opacity: 0.9;
+            line-height: 1.7;
+            animation: slideInLeft 0.8s ease-out 0.3s both;
+            color: #D4AF37;
+            font-weight: 500;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            animation: slideInLeft 0.8s ease-out 0.4s both;
+        }
+
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: slideInRight 0.8s ease-out;
+        }
+
+        /* ===== SLIDER STYLES ===== */
+        .slider-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .slider-wrapper {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            overflow: hidden;
+        }
+
+        .slider-track {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            height: 100%;
+        }
+
+        .slider-slide {
+            min-width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #1B8F6D 0%, #0f5f4a 100%);
+        }
+
+        .slider-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .slider-controls {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            z-index: 10;
+        }
+
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid white;
+        }
+
+        .slider-dot.active {
+            background: white;
+            width: 30px;
+            border-radius: 6px;
+        }
+
+        .slider-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.3);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 5;
+        }
+
+        .slider-arrow:hover {
+            background: rgba(255, 255, 255, 0.6);
+        }
+
+        .slider-prev {
+            left: 20px;
+        }
+
+        .slider-next {
+            right: 20px;
+        }
+
+        .hero-visual-box {
+            width: 100%;
+            max-width: 420px;
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.08) 100%);
+            border-radius: 24px;
+            border: 2px solid rgba(255,255,255,0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 140px;
+            backdrop-filter: blur(10px);
+        }
+
+        /* ===== FEATURES SECTION ===== */
+        .features {
+            padding: 120px 0;
+            background: white;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 70px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .section-header h2 {
+            font-size: 44px;
+            color: var(--dark);
+            margin-bottom: 16px;
+            font-weight: 800;
+        }
+
+        .section-header p {
+            font-size: 18px;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 40px 32px;
+            border-radius: 16px;
+            text-align: center;
+            border: 2px solid var(--border);
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .feature-card:nth-child(1) { animation-delay: 0.1s; }
+        .feature-card:nth-child(2) { animation-delay: 0.2s; }
+        .feature-card:nth-child(3) { animation-delay: 0.3s; }
+        .feature-card:nth-child(4) { animation-delay: 0.4s; }
+
+        .feature-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 16px 48px rgba(26, 143, 109, 0.12);
+            transform: translateY(-12px);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            color: white;
+            margin: 0 auto 24px;
+            box-shadow: 0 8px 24px rgba(26, 143, 109, 0.2);
+        }
+
+        .feature-card h3 {
+            font-size: 20px;
+            color: var(--dark);
+            margin-bottom: 14px;
+            font-weight: 700;
+        }
+
+        .feature-card p {
+            font-size: 15px;
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        /* ===== STATS SECTION ===== */
+        .stats {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #1B8F6D 0%, #0f5f4a 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 50%;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 48px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-item {
+            text-align: center;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .stat-item:nth-child(1) { animation-delay: 0.1s; }
+        .stat-item:nth-child(2) { animation-delay: 0.2s; }
+        .stat-item:nth-child(3) { animation-delay: 0.3s; }
+        .stat-item:nth-child(4) { animation-delay: 0.4s; }
+
+        .stat-number {
+            font-size: 52px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .stat-label {
+            font-size: 16px;
+            opacity: 0.92;
+            font-weight: 600;
+        }
+
+        /* ===== JOURNEY SECTION ===== */
+        .journey {
+            padding: 120px 0;
+            background: white;
+        }
+
+        .journey-timeline {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 24px;
+            margin-top: 60px;
+        }
+
+        .journey-step {
+            position: relative;
+            animation: fadeInUp 0.8s ease-out;
+            padding: 0 12px;
+        }
+
+        .journey-step:nth-child(1) { animation-delay: 0.1s; }
+        .journey-step:nth-child(2) { animation-delay: 0.2s; }
+        .journey-step:nth-child(3) { animation-delay: 0.3s; }
+        .journey-step:nth-child(4) { animation-delay: 0.4s; }
+        .journey-step:nth-child(5) { animation-delay: 0.5s; }
+        .journey-step:nth-child(6) { animation-delay: 0.6s; }
+
+        .step-number {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 20px;
+            margin: 0 auto 18px;
+            box-shadow: 0 8px 24px rgba(26, 143, 109, 0.25);
+        }
+
+        .step-title {
+            font-size: 15px;
+            color: var(--dark);
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .step-description {
+            font-size: 13px;
+            color: var(--text-light);
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        .journey-step::after {
+            content: '';
+            position: absolute;
+            top: 28px;
+            right: -24px;
+            width: 24px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), transparent);
+        }
+
+        .journey-step:last-child::after {
+            display: none;
+        }
+
+        /* ===== TESTIMONIALS SECTION ===== */
+        .testimonials {
+            padding: 120px 0;
+            background: linear-gradient(135deg, #f8f9fa 0%, white 100%);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            margin-top: 60px;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 36px;
+            border-radius: 16px;
+            border: 2px solid var(--border);
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .testimonial-card:nth-child(1) { animation-delay: 0.1s; }
+        .testimonial-card:nth-child(2) { animation-delay: 0.2s; }
+        .testimonial-card:nth-child(3) { animation-delay: 0.3s; }
+
+        .testimonial-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 16px 48px rgba(26, 143, 109, 0.12);
+            transform: translateY(-12px);
+        }
+
+        .testimonial-stars {
+            color: var(--secondary);
+            font-size: 15px;
+            margin-bottom: 18px;
+            letter-spacing: 2px;
+        }
+
+        .testimonial-text {
+            font-size: 15px;
+            color: var(--text);
+            margin-bottom: 24px;
+            line-height: 1.8;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            border-top: 2px solid var(--border);
+            padding-top: 18px;
+        }
+
+        .author-avatar {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .author-info h4 {
+            font-size: 14px;
+            color: var(--dark);
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .author-info p {
+            font-size: 13px;
+            color: var(--text-light);
+        }
+
+        /* ===== CTA SECTION ===== */
+        .cta {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #1B8F6D 0%, #0f5f4a 100%);
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 50%;
+        }
+
+        .cta::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -5%;
+            width: 300px;
+            height: 300px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .cta h2 {
+            font-size: 44px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .cta p {
+            font-size: 18px;
+            margin-bottom: 36px;
+            opacity: 0.95;
+        }
+
+        /* ===== PARTNERS SECTION ===== */
+        .partners-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+            margin-top: 60px;
+        }
+
+        .partner-card {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            border: 2px solid var(--border);
+            text-align: center;
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .partner-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 16px 48px rgba(26, 143, 109, 0.12);
+            transform: translateY(-12px);
+        }
+
+        .partner-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            color: white;
+            margin: 0 auto 20px;
+        }
+
+        .partner-card h3 {
+            font-size: 20px;
+            color: var(--dark);
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .partner-card p {
+            font-size: 15px;
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        /* ===== ABOUT SECTION ===== */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            margin-bottom: 60px;
+        }
+
+        .about-text h3 {
+            font-size: 28px;
+            color: var(--dark);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .about-text p {
+            font-size: 16px;
+            color: var(--text);
+            line-height: 1.8;
+            margin-bottom: 16px;
+        }
+
+        .about-visual {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            border-radius: 16px;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 100px;
+        }
+
+        /* ===== HOW IT WORKS SECTION ===== */
+        .how-works-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .how-works-item {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            border: 2px solid var(--border);
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .how-works-item:nth-child(1) { animation-delay: 0.1s; }
+        .how-works-item:nth-child(2) { animation-delay: 0.2s; }
+        .how-works-item:nth-child(3) { animation-delay: 0.3s; }
+        .how-works-item:nth-child(4) { animation-delay: 0.4s; }
+
+        .how-works-item h3 {
+            font-size: 22px;
+            color: var(--dark);
+            margin-bottom: 16px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .how-works-item h3::before {
+            content: '';
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .how-works-item p {
+            font-size: 15px;
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        /* ===== OPPORTUNITIES SECTION ===== */
+        .opportunities-filters {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            border: 2px solid var(--border);
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text);
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: white;
+        }
+
+        .opportunities-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            margin-top: 40px;
+        }
+
+        .opportunity-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 2px solid var(--border);
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.8s ease-out;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .opportunity-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 16px 48px rgba(26, 143, 109, 0.15);
+            transform: translateY(-12px);
+        }
+
+        .opportunity-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .opportunity-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: var(--secondary);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .opportunity-content {
+            padding: 24px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .opportunity-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .opportunity-organization {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .opportunity-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 16px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .detail-item {
+            font-size: 13px;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .detail-item i {
+            color: var(--primary);
+            width: 16px;
+            text-align: center;
+        }
+
+        .opportunity-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .stat-box {
+            background: var(--light);
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-box-value {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-box-label {
+            font-size: 12px;
+            color: var(--text-light);
+            margin-top: 4px;
+        }
+
+        .opportunity-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: auto;
+        }
+
+        .btn-register {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            border: none;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-register:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(26, 143, 109, 0.3);
+        }
+
+        .btn-details {
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-details:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .no-opportunities {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-light);
+        }
+
+        .no-opportunities i {
+            font-size: 60px;
+            color: var(--border);
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 1024px) {
+            .opportunities-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .opportunities-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .opportunity-details {
+                grid-template-columns: 1fr;
+            }
+
+            .opportunities-filters {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .filter-btn {
+                width: 100%;
+            }
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 24px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 48px;
+            margin-bottom: 48px;
+        }
+
+        .footer-section h3 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            color: white;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 14px;
+        }
+
+        .footer-section a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary-light);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 24px;
+            text-align: center;
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .features-grid,
+            .partners-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .journey-timeline {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .testimonials-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero-content,
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .hero-text h1 {
+                font-size: 40px;
+            }
+
+            nav {
+                display: none;
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .features-grid,
+            .partners-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .journey-timeline {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .how-works-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .journey-step::after {
+                display: none;
+            }
+
+            .hero {
+                padding: 80px 0;
+            }
+
+            .hero-text h1 {
+                font-size: 32px;
+            }
+
+            .section-header h2 {
+                font-size: 32px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo" onclick="showPage('home')">
+                    <img src="logo.jpg" alt="سفير">
+                </a>
+                <nav>
+                    <a onclick="showPage('home')" class="nav-link active">الرئيسية</a>
+                    <a onclick="showPage('opportunities')" class="nav-link">الفرص التطوعية</a>
+                    <a onclick="showPage('about')" class="nav-link">التعريف بالمنصة</a>
+                    <a onclick="showPage('how-works')" class="nav-link">كيف تعمل</a>
+                    <a onclick="showPage('partners')" class="nav-link">الشركاء</a>
+                </nav>
+                <div class="auth-buttons">
+                    <button class="btn btn-secondary">
+                        <i class="fas fa-sign-in-alt"></i>
+                        تسجيل الدخول
+                    </button>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-user-plus"></i>
+                        إنشاء حساب
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HOME PAGE -->
+    <div id="home" class="page active">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <h1>منصة سفير للتطوع الجامعي</h1>
+                        <div style="font-size: 15px; color: rgba(255, 255, 255, 0.9); margin-bottom: 16px; line-height: 1.7; font-weight: 400;">المنصة الوطنية الموحدة لإدارة وتنظيم الفرص التطوعية وأعمال خدمة المجتمع في الجامعات والمعاهد المصرية.</div>
+                        <p>ربط موثوق للطلاب بفرص تطوعية حقيقية</p>
+                        <div class="hero-subtitle">توثيق إسهاماتك بشهادات معتمدة من الجامعات والمؤسسات</div>
+                        <div class="hero-buttons">
+                            <button class="btn btn-primary">
+                                <i class="fas fa-rocket"></i>
+                                ابدأ الآن
+                            </button>
+                            <button class="btn btn-secondary">
+                                <i class="fas fa-play-circle"></i>
+                                شاهد العرض
+                            </button>
+                        </div>
+                    </div>
+                    <div class="hero-visual">
+                        <div class="slider-container">
+                            <div class="slider-wrapper">
+                                <div class="slider-track" id="sliderTrack">
+                                    <div class="slider-slide">
+                                        <img src="/manus-storage/slider1_3b7e4abd.jpg" alt="التطوع في التعليم">
+                                    </div>
+                                    <div class="slider-slide">
+                                        <img src="/manus-storage/slider2_bdd59726.jpg" alt="التطوع في البيئة">
+                                    </div>
+                                    <div class="slider-slide">
+                                        <img src="/manus-storage/slider3_af2cf16b.jpg" alt="التطوع في الصحة">
+                                    </div>
+                                    <div class="slider-slide">
+                                        <img src="/manus-storage/slider4_88bffcb8.jpg" alt="التطوع في الرعاية الاجتماعية">
+                                    </div>
+                                    <div class="slider-slide">
+                                        <img src="/manus-storage/slider5_4525b25e.jpg" alt="التطوع في المشاريع المجتمعية">
+                                    </div>
+                                </div>
+                                <button class="slider-arrow slider-prev" onclick="prevSlide()"><i class="fas fa-chevron-right"></i></button>
+                                <button class="slider-arrow slider-next" onclick="nextSlide()"><i class="fas fa-chevron-left"></i></button>
+                                <div class="slider-controls" id="sliderControls"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features">
+            <div class="container">
+                <div class="section-header">
+                    <h2>مميزات المنصة</h2>
+                    <p>كل ما تحتاجه لتجربة تطوعية شاملة وموثقة بسهولة</p>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <h3>اكتشف الفرص</h3>
+                        <p>ابحث عن فرص تطوعية متنوعة تناسب اهتماماتك وجدولك الزمني</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3>تتبع الساعات</h3>
+                        <p>سجل ساعات عملك التطوعي بسهولة واحصل على إحصائيات دقيقة</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-certificate"></i>
+                        </div>
+                        <h3>احصل على شهادات</h3>
+                        <p>اكسب شهادات معتمدة موثقة رقمياً تعترف بها المؤسسات</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>تابع تقدمك</h3>
+                        <p>شاهد إحصائياتك وتقدمك في لوحة تحكم سهلة الاستخدام</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number">
+                            <span>3.9</span>
+                            <span style="font-size: 28px;">M</span>
+                        </div>
+                        <div class="stat-label">طالب جامعي</div>
+                    </div>
+
+                    <div class="stat-item">
+                        <div class="stat-number">
+                            <span>500+</span>
+                        </div>
+                        <div class="stat-label">فرصة تطوعية</div>
+                    </div>
+
+                    <div class="stat-item">
+                        <div class="stat-number">
+                            <span>100K+</span>
+                        </div>
+                        <div class="stat-label">ساعة تطوعية</div>
+                    </div>
+
+                    <div class="stat-item">
+                        <div class="stat-number">
+                            <span>50+</span>
+                        </div>
+                        <div class="stat-label">شراكة مؤسسية</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Journey Section -->
+        <section class="journey">
+            <div class="container">
+                <div class="section-header">
+                    <h2>رحلة المستخدم</h2>
+                    <p>من التسجيل إلى الحصول على الشهادات</p>
+                </div>
+
+                <div class="journey-timeline">
+                    <div class="journey-step">
+                        <div class="step-number">1</div>
+                        <div class="step-title">التسجيل</div>
+                        <div class="step-description">إنشاء حساب بسيط وآمن</div>
+                    </div>
+
+                    <div class="journey-step">
+                        <div class="step-number">2</div>
+                        <div class="step-title">استكمال الملف</div>
+                        <div class="step-description">أضف معلوماتك الشخصية</div>
+                    </div>
+
+                    <div class="journey-step">
+                        <div class="step-number">3</div>
+                        <div class="step-title">اختيار الفرص</div>
+                        <div class="step-description">ابحث عن فرص تناسبك</div>
+                    </div>
+
+                    <div class="journey-step">
+                        <div class="step-number">4</div>
+                        <div class="step-title">التطوع</div>
+                        <div class="step-description">شارك في الأنشطة</div>
+                    </div>
+
+                    <div class="journey-step">
+                        <div class="step-number">5</div>
+                        <div class="step-title">التوثيق</div>
+                        <div class="step-description">سجل ساعاتك</div>
+                    </div>
+
+                    <div class="journey-step">
+                        <div class="step-number">6</div>
+                        <div class="step-title">الشهادات</div>
+                        <div class="step-description">احصل على شهاداتك</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="testimonials">
+            <div class="container">
+                <div class="section-header">
+                    <h2>آراء المستخدمين</h2>
+                    <p>ماذا يقول الطلاب والمؤسسات عن منصة سفير</p>
+                </div>
+
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="testimonial-text">
+                            منصة سفير غيرت طريقة تطوعي! الآن أستطيع توثيق ساعاتي بسهولة والحصول على شهادات معتمدة
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">أ</div>
+                            <div class="author-info">
+                                <h4>أحمد محمد</h4>
+                                <p>طالب جامعي</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="testimonial-text">
+                            كمؤسسة أهلية، المنصة ساعدتنا في الوصول إلى متطوعين موثوقين وتنظيم أنشطتنا بكفاءة
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">ف</div>
+                            <div class="author-info">
+                                <h4>فاطمة علي</h4>
+                                <p>مدير مؤسسة</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="testimonial-text">
+                            الشهادات الموثقة من سفير أصبحت معترف بها من قبل الجامعات والشركات
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">م</div>
+                            <div class="author-info">
+                                <h4>محمود حسن</h4>
+                                <p>مسؤول التطوير</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta">
+            <div class="container">
+                <div class="cta-content">
+                    <h2>هل أنت مستعد للبدء؟</h2>
+                    <p>انضم إلى آلاف الطلاب الذين يغيرون المجتمع من خلال التطوع</p>
+                    <button class="btn btn-secondary" style="background: white; color: var(--primary); margin-top: 24px; border: none;">
+                        <i class="fas fa-arrow-left"></i>
+                        ابدأ الآن
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ABOUT PAGE -->
+    <div id="about" class="page">
+        <section style="padding: 120px 0; background: white;">
+            <div class="container">
+                <div class="section-header">
+                    <h2>التعريف بمنصة سفير</h2>
+                    <p>رؤيتنا ورسالتنا وقيمنا</p>
+                </div>
+
+                <div class="about-content">
+                    <div class="about-text">
+                        <h3>من نحن</h3>
+                        <p>منصة سفير هي المنصة الوطنية الموحدة للتطوع الأكاديمي، تهدف إلى ربط الطلاب الجامعيين بفرص تطوعية حقيقية وتوثيق إسهاماتهم بشهادات معتمدة من الجامعات والمؤسسات.</p>
+                        <p>نؤمن بأن التطوع الأكاديمي هو استثمار في المستقبل، وأن كل طالب لديه القدرة على إحداث فرق إيجابي في المجتمع.</p>
+                    </div>
+                    <div class="about-visual">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                </div>
+
+                <div class="about-content">
+                    <div class="about-visual">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <div class="about-text">
+                        <h3>رؤيتنا</h3>
+                        <p>بناء مجتمع متطوع يقدر العمل الأكاديمي والتطوعي، حيث يتمكن كل طالب من المساهمة في تنمية المجتمع والحصول على الاعتراف والتقدير الذي يستحقه.</p>
+                        <p>نسعى لأن تصبح سفير المرجع الأول للتطوع الأكاديمي في المنطقة العربية.</p>
+                    </div>
+                </div>
+
+                <div class="about-content">
+                    <div class="about-text">
+                        <h3>رسالتنا</h3>
+                        <p>تمكين الطلاب الجامعيين من خلال توفير منصة آمنة وموثوقة للعمل التطوعي، مع توثيق إسهاماتهم وتقديم شهادات معتمدة تعترف بها الجامعات والمؤسسات والشركات.</p>
+                        <p>نهدف إلى تعزيز ثقافة التطوع والعمل الجماعي وتنمية المسؤولية الاجتماعية لدى الطلاب.</p>
+                    </div>
+                    <div class="about-visual">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                </div>
+
+                <div style="margin-top: 80px;">
+                    <h3 style="font-size: 28px; color: var(--dark); margin-bottom: 40px; text-align: center; font-weight: 700;">قيمنا الأساسية</h3>
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-handshake"></i>
+                            </div>
+                            <h3>الشفافية</h3>
+                            <p>نعمل بشفافية تامة مع جميع أصحاب المصلحة</p>
+                        </div>
+
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <h3>الموثوقية</h3>
+                            <p>نضمن توثيق دقيق وشهادات معتمدة</p>
+                        </div>
+
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <h3>التعاون</h3>
+                            <p>نؤمن بقوة العمل الجماعي والتعاون</p>
+                        </div>
+
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <h3>التميز</h3>
+                            <p>نسعى للتميز في كل ما نقدمه</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- HOW IT WORKS PAGE -->
+    <div id="how-works" class="page">
+        <section style="padding: 120px 0; background: white;">
+            <div class="container">
+                <div class="section-header">
+                    <h2>كيف تعمل منصة سفير</h2>
+                    <p>خطوات بسيطة وسهلة للبدء في رحلتك التطوعية</p>
+                </div>
+
+                <div class="how-works-grid">
+                    <div class="how-works-item">
+                        <h3>الخطوة الأولى: التسجيل</h3>
+                        <p>قم بإنشاء حساب على المنصة بسهولة باستخدام بيانات جامعتك. لا تحتاج إلى أي معلومات معقدة، فقط بيانات أساسية وآمنة.</p>
+                    </div>
+
+                    <div class="how-works-item">
+                        <h3>الخطوة الثانية: استكمال الملف</h3>
+                        <p>أضف معلوماتك الشخصية واهتماماتك والمجالات التي تود التطوع فيها. هذا يساعدنا على إيجاد الفرص المناسبة لك.</p>
+                    </div>
+
+                    <div class="how-works-item">
+                        <h3>الخطوة الثالثة: البحث عن الفرص</h3>
+                        <p>استعرض قائمة الفرص التطوعية المتاحة والمصنفة حسب المجالات والمؤسسات. يمكنك تصفيتها حسب احتياجاتك.</p>
+                    </div>
+
+                    <div class="how-works-item">
+                        <h3>الخطوة الرابعة: التقدم والتطوع</h3>
+                        <p>اختر الفرصة التي تناسبك وقدم طلب التطوع. بعد الموافقة، ستبدأ رحلتك التطوعية مع المؤسسة.</p>
+                    </div>
+
+                    <div class="how-works-item">
+                        <h3>الخطوة الخامسة: توثيق الساعات</h3>
+                        <p>سجل ساعات عملك التطوعي على المنصة. يمكنك تحديث ساعاتك بسهولة وتتبع تقدمك في الوقت الفعلي.</p>
+                    </div>
+
+                    <div class="how-works-item">
+                        <h3>الخطوة السادسة: الحصول على الشهادات</h3>
+                        <p>بعد إكمال الفرصة التطوعية، احصل على شهادة معتمدة موثقة رقمياً. يمكنك مشاركتها مع الجامعات والشركات.</p>
+                    </div>
+                </div>
+
+                <section class="stats" style="margin-top: 80px;">
+                    <div class="container">
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <div class="stat-number">
+                                    <span>5</span>
+                                </div>
+                                <div class="stat-label">دقائق للتسجيل</div>
+                            </div>
+
+                            <div class="stat-item">
+                                <div class="stat-number">
+                                    <span>100+</span>
+                                </div>
+                                <div class="stat-label">فرصة متاحة</div>
+                            </div>
+
+                            <div class="stat-item">
+                                <div class="stat-number">
+                                    <span>24/7</span>
+                                </div>
+                                <div class="stat-label">دعم فني</div>
+                            </div>
+
+                            <div class="stat-item">
+                                <div class="stat-number">
+                                    <span>100%</span>
+                                </div>
+                                <div class="stat-label">آمن وموثوق</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </section>
+    </div>
+
+    <!-- OPPORTUNITIES PAGE -->
+    <div id="opportunities" class="page">
+        <section style="padding: 120px 0; background: white;">
+            <div class="container">
+                <div class="section-header">
+                    <h2>الفرص التطوعية</h2>
+                    <p>استكشف مئات الفرص التطوعية المتاحة وساهم في تغيير المجتمع</p>
+                </div>
+
+                <div class="opportunities-filters">
+                    <button class="filter-btn active" onclick="filterOpportunities('all')">جميع الفرص</button>
+                    <button class="filter-btn" onclick="filterOpportunities('education')">التعليم</button>
+                    <button class="filter-btn" onclick="filterOpportunities('environment')">البيئة</button>
+                    <button class="filter-btn" onclick="filterOpportunities('health')">الصحة</button>
+                    <button class="filter-btn" onclick="filterOpportunities('social')">الرعاية الاجتماعية</button>
+                </div>
+
+                <div class="opportunities-grid" id="opportunitiesGrid">
+                    <!-- Opportunities will be loaded here -->
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- PARTNERS PAGE -->
+    <div id="partners" class="page">
+        <section style="padding: 120px 0; background: white;">
+            <div class="container">
+                <div class="section-header">
+                    <h2>شركاؤنا</h2>
+                    <p>نفخر بالشراكات الاستراتيجية مع أفضل الجامعات والمؤسسات</p>
+                </div>
+
+                <div class="partners-grid">
+                    <div class="partner-card">
+                        <div class="partner-icon">
+                            <i class="fas fa-university"></i>
+                        </div>
+                        <h3>الجامعات</h3>
+                        <p>شراكات مع أكبر الجامعات المصرية لتوفير فرص تطوعية معتمدة</p>
+                    </div>
+
+                    <div class="partner-card">
+                        <div class="partner-icon">
+                            <i class="fas fa-hands-helping"></i>
+                        </div>
+                        <h3>المؤسسات الأهلية</h3>
+                        <p>تعاون مع مئات المؤسسات الأهلية والخيرية</p>
+                    </div>
+
+                    <div class="partner-card">
+                        <div class="partner-icon">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <h3>الشركات</h3>
+                        <p>شراكات مع الشركات الكبرى لتوفير فرص تطوعية متقدمة</p>
+                    </div>
+
+                    <div class="partner-card">
+                        <div class="partner-icon">
+                            <i class="fas fa-landmark"></i>
+                        </div>
+                        <h3>الجهات الحكومية</h3>
+                        <p>تعاون مع الجهات الحكومية لدعم التطوع الأكاديمي</p>
+                    </div>
+                </div>
+
+                <div style="margin-top: 80px; text-align: center;">
+                    <h3 style="font-size: 28px; color: var(--dark); margin-bottom: 40px; font-weight: 700;">لماذا الشراكة مع سفير؟</h3>
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h3>نمو مستدام</h3>
+                            <p>وصول إلى آلاف الطلاب الموثوقين والمتحمسين</p>
+                        </div>
+
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-cogs"></i>
+                            </div>
+                            <h3>إدارة سهلة</h3>
+                            <p>أدوات متقدمة لإدارة الفرص والمتطوعين</p>
+                        </div>
+
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-trophy"></i>
+                            </div>
+                            <h3>شهادات معتمدة</h3>
+                            <p>شهادات موثقة رقمياً معترف بها</p>
+                        </div>
+
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-headset"></i>
+                            </div>
+                            <h3>دعم متخصص</h3>
+                            <p>فريق دعم متخصص يساعدك طوال الوقت</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>عن سفير</h3>
+                    <ul>
+                        <li><a onclick="showPage('about')">من نحن</a></li>
+                        <li><a href="#">رؤيتنا</a></li>
+                        <li><a href="#">رسالتنا</a></li>
+                        <li><a href="#">الفريق</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>المنصة</h3>
+                    <ul>
+                        <li><a href="#">الفرص</a></li>
+                        <li><a href="#">الشهادات</a></li>
+                        <li><a href="#">الإحصائيات</a></li>
+                        <li><a href="#">المساعدة</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>الشركاء</h3>
+                    <ul>
+                        <li><a onclick="showPage('partners')">الجامعات</a></li>
+                        <li><a href="#">المؤسسات</a></li>
+                        <li><a href="#">الشركات</a></li>
+                        <li><a href="#">الحكومة</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>تابعنا</h3>
+                    <ul>
+                        <li><a href="#">فيسبوك</a></li>
+                        <li><a href="#">تويتر</a></li>
+                        <li><a href="#">إنستجرام</a></li>
+                        <li><a href="#">لينكدإن</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 منصة سفير. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+
+            // Update navigation
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+
+            // Find and highlight the clicked nav link
+            event.target.classList.add('active');
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                if (this.getAttribute('href').startsWith('#')) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                }
+            });
+        });
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.feature-card, .stat-item, .journey-step, .testimonial-card, .partner-card, .how-works-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Counter animation for stats
+        function animateCounter(element, target, duration = 2000) {
+            let current = 0;
+            const increment = target / (duration / 16);
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                element.textContent = Math.floor(current);
+            }, 16);
+        }
+
+        // Trigger counter animation when stats section is visible
+        const statsObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !entry.target.dataset.animated) {
+                    entry.target.dataset.animated = 'true';
+                    const numbers = entry.target.querySelectorAll('.stat-number span:first-child');
+                    numbers.forEach(num => {
+                        const target = parseInt(num.textContent);
+                        if (!isNaN(target)) {
+                            animateCounter(num, target);
+                        }
+                    });
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.stats').forEach(stats => {
+            statsObserver.observe(stats);
+        });
+
+        // Opportunities data
+        const opportunities = [
+            {
+                id: 1,
+                title: 'مساعد تعليمي في مدرسة النور',
+                category: 'education',
+                icon: '📚',
+                organization: 'مدرسة النور الابتدائية',
+                location: 'القاهرة',
+                date: '15 يوليو - 30 أغسطس',
+                hours: 40,
+                seats: 5
+            },
+            {
+                id: 2,
+                title: 'متطوع في حملة تنظيف البيئة',
+                category: 'environment',
+                icon: '🌱',
+                organization: 'جمعية حماية البيئة',
+                location: 'الجيزة',
+                date: '20 يوليو - 25 يوليو',
+                hours: 20,
+                seats: 15
+            },
+            {
+                id: 3,
+                title: 'مساعد صحي في عيادة خيرية',
+                category: 'health',
+                icon: '⚕️',
+                organization: 'عيادة الأمل الطبية',
+                location: 'الإسكندرية',
+                date: '10 يوليو - 31 أغسطس',
+                hours: 60,
+                seats: 3
+            },
+            {
+                id: 4,
+                title: 'معلم دعم اجتماعي للأطفال',
+                category: 'social',
+                icon: '👨‍👧‍👦',
+                organization: 'مؤسسة الطفل الآمن',
+                location: 'القاهرة',
+                date: '1 يوليو - 31 أغسطس',
+                hours: 80,
+                seats: 8
+            },
+            {
+                id: 5,
+                title: 'مدرب رياضي للأطفال',
+                category: 'social',
+                icon: '⚽',
+                organization: 'مركز الشباب الرياضي',
+                location: 'الجيزة',
+                date: '15 يوليو - 15 أغسطس',
+                hours: 30,
+                seats: 10
+            },
+            {
+                id: 6,
+                title: 'متطوع في برنامج محو الأمية',
+                category: 'education',
+                icon: '✏️',
+                organization: 'جمعية محو الأمية',
+                location: 'القاهرة',
+                date: '20 يوليو - 20 أغسطس',
+                hours: 50,
+                seats: 7
+            },
+            {
+                id: 7,
+                title: 'متطوع في مشروع إعادة التدوير',
+                category: 'environment',
+                icon: '♻️',
+                organization: 'مشروع الأرض النظيفة',
+                location: 'الإسكندرية',
+                date: '10 يوليو - 10 أغسطس',
+                hours: 35,
+                seats: 12
+            },
+            {
+                id: 8,
+                title: 'ممرض متطوع في مستشفى خيري',
+                category: 'health',
+                icon: '🏥',
+                organization: 'مستشفى الرحمة الخيري',
+                location: 'القاهرة',
+                date: '1 يوليو - 31 أغسطس',
+                hours: 100,
+                seats: 4
+            },
+            {
+                id: 9,
+                title: 'مساعد في مكتبة عامة',
+                category: 'education',
+                icon: '📖',
+                organization: 'المكتبة العامة المركزية',
+                location: 'القاهرة',
+                date: '15 يوليو - 31 أغسطس',
+                hours: 45,
+                seats: 6
+            }
+        ];
+
+        let currentFilter = 'all';
+
+        function renderOpportunities(filter = 'all') {
+            const grid = document.getElementById('opportunitiesGrid');
+            grid.innerHTML = '';
+
+            const filtered = filter === 'all' 
+                ? opportunities 
+                : opportunities.filter(opp => opp.category === filter);
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '<div class="no-opportunities" style="grid-column: 1/-1;"><i class="fas fa-search"></i><p>لا توجد فرص متاحة في هذا التصنيف</p></div>';
+                return;
+            }
+
+            filtered.forEach((opp, index) => {
+                const card = document.createElement('div');
+                card.className = 'opportunity-card';
+                card.style.animationDelay = `${index * 0.1}s`;
+                const categoryLabel = opp.category === 'education' ? 'تعليم' : opp.category === 'environment' ? 'بيئة' : opp.category === 'health' ? 'صحة' : 'رعاية اجتماعية';
+                card.innerHTML = `
+                    <div class="opportunity-image">
+                        ${opp.icon}
+                        <div class="opportunity-badge">${categoryLabel}</div>
+                    </div>
+                    <div class="opportunity-content">
+                        <h3 class="opportunity-title">${opp.title}</h3>
+                        <div class="opportunity-organization">
+                            <i class="fas fa-building"></i>
+                            ${opp.organization}
+                        </div>
+                        <div class="opportunity-details">
+                            <div class="detail-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                ${opp.location}
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-calendar"></i>
+                                ${opp.date}
+                            </div>
+                        </div>
+                        <div class="opportunity-stats">
+                            <div class="stat-box">
+                                <div class="stat-box-value">${opp.hours}</div>
+                                <div class="stat-box-label">ساعة تطوعية</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-box-value">${opp.seats}</div>
+                                <div class="stat-box-label">مقاعد متبقية</div>
+                            </div>
+                        </div>
+                        <div class="opportunity-buttons">
+                            <button class="btn-register" onclick="registerOpportunity(${opp.id})">
+                                <i class="fas fa-check"></i> التسجيل الآن
+                            </button>
+                            <button class="btn-details" onclick="showDetails(${opp.id})">
+                                <i class="fas fa-arrow-left"></i> عرض التفاصيل
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            // Re-observe new cards
+            document.querySelectorAll('.opportunity-card').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        function filterOpportunities(category) {
+            currentFilter = category;
+            
+            // Update active button
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            renderOpportunities(category);
+        }
+
+        function registerOpportunity(id) {
+            const opp = opportunities.find(o => o.id === id);
+            alert(`تم التسجيل بنجاح في: ${opp.title}\n\nسيتم التواصل معك قريباً للتأكيد.`);
+        }
+
+        function showDetails(id) {
+            const opp = opportunities.find(o => o.id === id);
+            alert(`تفاصيل الفرصة:\n\nالعنوان: ${opp.title}\nالجهة: ${opp.organization}\nالموقع: ${opp.location}\nالتاريخ: ${opp.date}\nالساعات: ${opp.hours}\nالمقاعد المتبقية: ${opp.seats}`);
+        }
+
+        // Slider functionality
+        let currentSlide = 0;
+        const totalSlides = 5;
+
+        function initSlider() {
+            const controls = document.getElementById('sliderControls');
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.createElement('div');
+                dot.className = `slider-dot ${i === 0 ? 'active' : ''}`;
+                dot.onclick = () => goToSlide(i);
+                controls.appendChild(dot);
+            }
+            autoSlide();
+        }
+
+        function updateSlider() {
+            const track = document.getElementById('sliderTrack');
+            track.style.transform = `translateX(-${currentSlide * 100}%)`;
+            
+            const dots = document.querySelectorAll('.slider-dot');
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateSlider();
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateSlider();
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateSlider();
+        }
+
+        function autoSlide() {
+            setInterval(() => {
+                nextSlide();
+            }, 5000);
+        }
+
+        // Initialize opportunities on page load
+        window.addEventListener('load', () => {
+            renderOpportunities('all');
+            initSlider();
+        });
+    </script>
+</body>
+</html>
